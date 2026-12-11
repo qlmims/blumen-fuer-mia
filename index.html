@@ -12,13 +12,13 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cg fill='%23e8506e'%3E%3Ccircle cy='-5' r='5'/%3E%3Ccircle cx='5' cy='-1.5' r='5'/%3E%3Ccircle cx='3' cy='4.5' r='5'/%3E%3Ccircle cx='-3' cy='4.5' r='5'/%3E%3Ccircle cx='-5' cy='-1.5' r='5'/%3E%3C/g%3E%3Ccircle r='3.2' fill='%23f6c04d'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Serif+Display&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=DM+Serif+Display&family=Karla:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion, tender: few hues, air, fine detail
    IDEA a florist's daily delivery: bouquet in kraft paper with a hand-written gift tag
    PICTURE the day's bouquet, generated from the date, flowers bloom in on open
    COLOUR blush rose ground, kraft paper, leaf green; night is deep wine with the same flowers
-   TYPE DM Serif Display for the name, Caveat for the handwritten card, Karla for small text
+   TYPE DM Serif Display for the name, Nunito for the card, Karla for small text
    LAYOUT laptop: bouquet left (big), card right; phone: title, bouquet, card */
 :root{color-scheme:light dark;--bg:light-dark(#f6d9de,#22111a);--ink:light-dark(#3b1622,#f7e4e9);--soft:light-dark(#8a4a5c,#d9a9b7);--card:light-dark(#fffaf6,#fff6f1);--cardink:#3b1622;--kraft:#c79566;--kraftd:#a8764a;--kraftl:#dcb185;--leaf:#4f7a46;--leafd:#3a5d34;--ribbon:light-dark(#b3284b,#d23b62)}
 :root[data-theme=light]{color-scheme:light}
@@ -35,9 +35,9 @@ h1{font:400 clamp(36px,6vw,52px)/1.05 "DM Serif Display",Georgia,serif;letter-sp
 .side{grid-area:card;display:grid;gap:18px;justify-items:start}
 .tag{position:relative;background:var(--card);color:var(--cardink);padding:34px 30px 28px;border-radius:6px;box-shadow:0 1px 0 rgba(0,0,0,.06),0 12px 28px -14px rgba(80,20,40,.45);transform:rotate(-1.5deg);max-width:440px;width:100%}
 .tag::before{content:"";position:absolute;top:14px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--bg);box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
-.to{font:700 30px/1.1 Caveat,cursive;margin:0 0 8px;color:var(--ribbon)}
-.msg{font:500 clamp(25px,3vw,30px)/1.25 Caveat,cursive;margin:0;text-wrap:pretty}
-.sig{font:500 24px/1.2 Caveat,cursive;margin:14px 0 0;text-align:right}
+.to{font:800 22px/1.2 Nunito,system-ui,sans-serif;margin:0 0 10px;color:var(--ribbon)}
+.msg{font:500 clamp(18px,1.9vw,20px)/1.55 Nunito,system-ui,sans-serif;margin:0;text-wrap:pretty}
+.sig{font:700 18px/1.2 Nunito,system-ui,sans-serif;margin:14px 0 0;text-align:right}
 .sig:empty{display:none}
 .meta{color:var(--soft);font-size:15px;margin:0;padding-left:4px}
 .meta b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -74,46 +74,46 @@ const SIGNATURE = '';            // Unterschrift unter dem Kärtchen, leer lasse
 /* Jede Nachricht: [Anrede, Text]. Eine pro Tag, der Reihe nach. */
 const START = [2026, 12, 10];    // Tag des ersten Straußes
 const MESSAGES = [
-  ['mein herz,', 'hab grad an dich gedacht und musste lächeln. wollte ich dir nur sagen'],
-  ['guten morgen baby,', 'ich hoffe du hast gut geschlafen'],
-  ['mein herz,', 'du bist echt die süßeste person die ich kenne'],
-  ['baby,', 'ich freu mich so auf dich'],
-  ['mein herz,', 'du schaffst das heute, ich glaub an dich'],
-  ['hey baby,', 'ich vermiss dich ein bisschen. okay, ziemlich'],
-  ['mein herz,', 'du machst meinen tag einfach immer besser'],
-  ['baby,', 'trink genug wasser und vergiss nicht was zu essen, okay?'],
-  ['mein herz,', 'ich mag dich sehr. einfach so'],
-  ['baby,', 'wenn du heute müde bist, mach langsam. du musst nicht alles auf einmal schaffen'],
-  ['guten morgen mein herz,', 'ich hoffe dein tag wird richtig schön'],
-  ['baby,', 'dein lachen ist einfach das beste'],
-  ['mein herz,', 'danke dass du immer so lieb zu mir bist'],
-  ['baby,', 'ich bin so froh dass wir uns kennengelernt haben'],
-  ['mein herz,', 'du bist so schön. ich hoffe das sagt dir oft genug jemand'],
-  ['hey baby,', 'ich freu mich schon aufs nächste mal kuscheln'],
-  ['mein herz,', 'du bist mein lieblingsmensch zum reden'],
-  ['baby,', 'gönn dir heute was schönes, hast du dir verdient'],
-  ['mein herz,', 'ich denk grad an dich. wie eigentlich ziemlich oft'],
-  ['baby,', 'bei dir fühl ich mich einfach wohl'],
-  ['guten morgen baby,', 'kleine erinnerung: du bist toll'],
-  ['mein herz,', 'ich hoffe du lächelst grad. falls nicht, dann jetzt'],
-  ['baby,', 'ich telefonier so gern mit dir'],
-  ['mein herz,', 'schlaf heute gut und träum was schönes'],
-  ['baby,', 'heute gibts blumen einfach so. weil du du bist'],
-  ['mein herz,', 'du bist so ein guter mensch, das merkt man sofort'],
-  ['hey baby,', 'ich freu mich auf alles was wir noch zusammen machen'],
-  ['mein herz,', 'du hast mir heute gefehlt'],
-  ['baby,', 'wenn was ist, ich bin da. immer'],
-  ['mein herz,', 'ich find es so süß wie du über sachen redest die du magst'],
-  ['guten morgen mein herz,', 'ich hoffe heute wird ein entspannter tag für dich'],
-  ['baby,', 'du machst mich einfach glücklich'],
-  ['mein herz,', 'ich bin stolz auf dich. auch für die kleinen sachen'],
-  ['baby,', 'ich will dich bald wieder umarmen'],
-  ['mein herz,', 'mit dir ist irgendwie alles ein bisschen leichter'],
-  ['hey baby,', 'ich freu mich jedes mal wenn du schreibst'],
-  ['mein herz,', 'bleib einfach so wie du bist, okay?'],
-  ['baby,', 'ich hab dich echt gern'],
-  ['guten morgen mein herz,', 'du bist der erste gedanke heute. wie fast jeden tag'],
-  ['baby,', 'danke für dich']
+  ['mein herz,', 'ich hab grad an dich gedacht und musste einfach lächeln. das passiert mir in letzter zeit echt oft und ich glaub, das liegt nur an dir. ich bin so froh, dass es dich gibt'],
+  ['guten morgen baby,', 'ich hoffe du hast gut geschlafen. ich wünschte, ich könnte jetzt einfach neben dir aufwachen und den tag mit dir anfangen. bis dahin gibts wenigstens blumen von mir'],
+  ['mein herz,', 'ich weiß nicht, ob ich dir das oft genug sage, aber du bedeutest mir echt viel. mehr als ich am anfang gedacht hätte. und es wird irgendwie jeden tag ein bisschen mehr'],
+  ['baby,', 'egal was heute auf dich zukommt, du schaffst das. und wenn es doch mal zu viel wird, dann sag mir bescheid. ich bin da, auch wenn es nur zum zuhören ist'],
+  ['mein herz,', 'ich vermiss dich. es ist noch gar nicht so lange her, dass ich dich gesehen hab, aber irgendwie fühlt es sich trotzdem viel zu lang an'],
+  ['hey baby,', 'bei dir fühl ich mich so wohl wie bei kaum jemandem. ich muss mich nicht verstellen und nichts beweisen. ich kann einfach ich sein, und das ist so ein schönes gefühl'],
+  ['mein herz,', 'manchmal denk ich an unser letztes treffen und merk erst danach, dass ich die ganze zeit gegrinst hab. du hast einfach so eine wirkung auf mich'],
+  ['baby,', 'denk heute bitte an dich. trink genug, iss was richtiges und mach pausen, wenn du sie brauchst. du bist mir wichtig, also pass ein bisschen auf dich auf, ja?'],
+  ['mein herz,', 'dein lachen ist eins meiner liebsten dinge auf der welt. wenn du lachst, ist für einen moment alles andere egal. ich will das so oft wie möglich hören'],
+  ['guten morgen mein herz,', 'ich hoffe dein tag wird ruhig und schön. und falls nicht, dann denk einfach dran, dass hier jemand ist, der dich richtig gern hat und sich schon auf dich freut'],
+  ['baby,', 'ich bin so dankbar, dass wir uns kennengelernt haben. ich denk manchmal daran, wie leicht das auch hätte nicht passieren können, und dann bin ich einfach nur froh'],
+  ['mein herz,', 'du bist so ein guter mensch. die art, wie du mit anderen umgehst und wie viel du dir gedanken machst, das sieht man nicht oft. ich bewundere das echt an dir'],
+  ['baby,', 'wenn du heute müde bist, dann mach langsam. du musst nicht immer alles auf einmal schaffen. für mich bist du sowieso genug, genau so wie du bist'],
+  ['mein herz,', 'ich freu mich so auf das nächste mal, wenn ich dich sehe. einfach neben dir sitzen, reden, rumalbern und die zeit vergessen. das ist mein lieblingsplan'],
+  ['hey baby,', 'ich glaub, du weißt gar nicht, wie schön du bist. nicht nur von außen, sondern auch wie du denkst und fühlst. ich sehe das, jeden tag ein bisschen mehr'],
+  ['mein herz,', 'mit dir zu reden ist mein liebster teil vom tag. egal ob über was ernstes oder totalen quatsch, danach geht es mir immer besser'],
+  ['baby,', 'ich will, dass du weißt, dass du mir alles erzählen kannst. auch die sachen, die schwer sind. ich lauf nicht weg, versprochen'],
+  ['mein herz,', 'heute gibts blumen einfach so, ohne grund. obwohl, eigentlich gibt es einen: weil du du bist, und weil ich dich so richtig gern hab'],
+  ['guten morgen baby,', 'das erste, woran ich heute gedacht hab, warst du. das passiert mittlerweile fast jeden morgen und ich hab ehrlich gesagt nichts dagegen'],
+  ['mein herz,', 'ich bin stolz auf dich. auch für die kleinen sachen, die vielleicht keiner sieht. ich sehe sie, und ich finde, du machst das richtig gut'],
+  ['baby,', 'ich vermiss es, dich zu umarmen. ich glaub, deine umarmungen sind so ziemlich der sicherste ort, den ich kenne'],
+  ['mein herz,', 'falls du heute an dir zweifelst, dann leih dir kurz meinen blick auf dich. ich zweifle nämlich kein bisschen an dir'],
+  ['baby,', 'mit dir ist alles irgendwie leichter. selbst blöde tage fühlen sich nur noch halb so schlimm an, wenn ich weiß, dass ich nachher mit dir schreiben kann'],
+  ['mein herz,', 'ich mag, wie du über sachen redest, die dir wichtig sind. deine augen leuchten dann so richtig. ich könnte dir dabei stundenlang zuhören'],
+  ['hey baby,', 'ich hoffe, du gönnst dir heute was schönes. du gibst so viel an andere, du hast es verdient, dass auch mal jemand an dich denkt. ich tu das übrigens die ganze zeit'],
+  ['mein herz,', 'ich weiß nicht genau, wohin das mit uns geht. aber ich weiß, dass ich jeden schritt davon mit dir gehen will. und das fühlt sich gerade ziemlich richtig an'],
+  ['baby,', 'du hast mir heute gefehlt. so richtig. ich hoffe, wir sehen uns bald wieder, ich halt es sonst nicht mehr lange aus'],
+  ['guten morgen mein herz,', 'neuer tag, neue blumen. und auch heute bin ich wieder froh, dass ich dich hab. das wird irgendwie nie langweilig'],
+  ['mein herz,', 'ich mag die version von mir, die ich bin, wenn ich mit dir zusammen bin. ruhiger, glücklicher und viel mehr am lachen. danke dafür'],
+  ['baby,', 'wenn ich deinen namen auf meinem handy sehe, freu ich mich jedes mal wie ein kind. ich hoffe ehrlich, das hört nie auf'],
+  ['mein herz,', 'du bist der mensch, dem ich als erstes erzählen will, wenn was gutes passiert. und auch, wenn was schlechtes passiert. ich glaub, das sagt ziemlich viel'],
+  ['hey baby,', 'ich freu mich auf alles, was wir noch zusammen erleben. die ausflüge, die langen abende, die gespräche bis nachts. ich hab so lust auf all das mit dir'],
+  ['mein herz,', 'schlaf heute gut, okay? und wenn du nicht einschlafen kannst, schreib mir. ich bin lieber müde und rede mit dir, als dass du allein wach liegst'],
+  ['baby,', 'du machst mich glücklich. nicht mit großen sachen, sondern einfach dadurch, dass du da bist. das ist so viel mehr wert, als du denkst'],
+  ['mein herz,', 'ich hoffe, du weißt, dass du nicht perfekt sein musst. ich mag dich mit allem, was dazugehört. auch mit den tagen, an denen es dir nicht so gut geht'],
+  ['guten morgen baby,', 'ich wünsch dir heute ganz viel ruhe, gute laune und mindestens einen moment, in dem du einfach glücklich bist. und vielleicht denkst du dabei ja kurz an mich'],
+  ['mein herz,', 'manchmal kann ich gar nicht glauben, wie schnell du mir so wichtig geworden bist. aber ich bin echt dankbar dafür. du tust mir so gut'],
+  ['baby,', 'ich will dir einfach mal sagen, wie gern ich dich hab. ohne anlass, ohne grund. einfach weil es stimmt und weil du es wissen sollst'],
+  ['mein herz,', 'bleib bitte so wie du bist. so lieb, so ehrlich und so du. ich würde nichts an dir ändern wollen'],
+  ['baby,', 'danke, dass du in meinem leben bist. ich weiß nicht, womit ich dich verdient hab, aber ich pass gut auf dich auf. versprochen']
 ];
 /* ------------------------------------------- */
 
