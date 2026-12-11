@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Blumen für Mia</title>
-<meta name="claude:search" content="Eine kleine App, die jeden Tag einen neuen, gezeichneten Blumenstrauß in Packpapier mit Schleife zeigt, dazu ein handgeschriebenes Kärtchen mit ein paar lieben Worten. Der Strauß und die Worte wechseln um Mitternacht; ein Zähler zeigt, wie lange es bis zum nächsten dauert. Wie ein digitaler Blumenladen-Gruß oder eine tägliche Grußkarte.">
+<meta name="claude:search" content="Eine kleine App, die jeden Tag einen neuen, gezeichneten Blumenstrauß in Packpapier mit Schleife zeigt, dazu ein handgeschriebenes Kärtchen mit einer persönlichen Liebesnachricht. Der Strauß und die Worte wechseln um Mitternacht; ein Zähler zeigt, wie lange es bis zum nächsten dauert. Wie ein digitaler Blumenladen-Gruß oder eine tägliche Grußkarte.">
 <meta name="description" content="Jeden Tag ein neuer Blumenstrauß und ein paar liebe Worte für Mia.">
 <meta property="og:title" content="Blumen für Mia">
 <meta property="og:description" content="Jeden Tag ein neuer Blumenstrauß und ein paar liebe Worte.">
@@ -59,7 +59,7 @@ button:focus-visible{outline:3px solid var(--ribbon);outline-offset:2px}
   <div class="fig" aria-label="Der heutige Blumenstrauß" role="img"><svg id="bq" viewBox="30 110 340 390" preserveAspectRatio="xMidYMid meet"></svg></div>
   <div class="side">
     <div class="tag">
-      <p class="to">Liebe Mia,</p>
+      <p class="to" id="to">Mein Herz,</p>
       <p class="msg" id="msg"></p>
       <p class="sig" id="sig"></p>
     </div>
@@ -70,49 +70,50 @@ button:focus-visible{outline:3px solid var(--ribbon);outline-offset:2px}
 <script>
 {
 /* ---- Hier kannst du die Worte anpassen ---- */
-const SIGNATURE = '';            // z. B. 'Dein Max' – leer lassen für keine Unterschrift
+const SIGNATURE = '';            // Unterschrift unter dem Kärtchen, leer lassen für keine
+/* Jede Nachricht: [Anrede, Text]. Eine pro Tag, der Reihe nach. */
 const START = [2026, 12, 10];    // Tag des ersten Straußes
 const MESSAGES = [
-  'ich hoffe, dein Tag ist mindestens halb so schön wie dein Lächeln. Dann wird er großartig.',
-  'nur damit du es weißt: Ich hab heute schon an dich gedacht. Mehrmals.',
-  'du machst ganz normale Tage irgendwie besonders. Danke dafür.',
-  'diese Blumen sind für dich, weil echte bei dir jeden Tag zu wenig wären.',
-  'ich freu mich schon auf das nächste Mal, wenn ich dich sehe.',
-  'mit dir zu reden fühlt sich an wie nach Hause kommen, obwohl wir uns noch gar nicht so lange kennen.',
-  'falls heute was schiefgeht: Du schaffst das. Und danach gibt es Blumen. Diese hier.',
-  'du hast so eine Art, Menschen das Gefühl zu geben, dass sie zählen. Mich eingeschlossen.',
-  'ich mag dein Lachen. Sehr. Das wollte ich nur mal gesagt haben.',
-  'kleiner Strauß, große Absicht: dir einen guten Tag zu wünschen.',
-  'ich ertappe mich dabei, wie ich grinse, wenn dein Name auf meinem Handy auftaucht.',
-  'heute sind es Blumen. Irgendwann hoffentlich wieder ein Spaziergang mit dir.',
-  'du bist mutig, klug und ziemlich lustig. Eine gefährliche Mischung.',
-  'trink genug Wasser, iss was Schönes und denk dran, dass jemand dich sehr gern mag.',
-  'ich weiß nicht, wo das mit uns hinführt, aber ich genieße jeden Schritt.',
-  'du bist der schönste Grund, morgens aufs Handy zu schauen.',
-  'wenn du heute müde bist: Schließ kurz die Augen und stell dir vor, die Blumen duften.',
-  'ich mag, wie du Dinge siehst. Du bringst mich oft auf neue Gedanken.',
-  'jeder Tag mit einer Nachricht von dir ist ein guter Tag.',
-  'du verdienst heute nur nette Menschen, gutes Wetter und guten Kaffee.',
-  'manchmal denke ich an unser letztes Treffen und muss lächeln. Einfach so.',
-  'du bist wie ein Strauß Wildblumen: unerwartet, bunt und wunderschön.',
-  'ich bin froh, dass sich unsere Wege gekreuzt haben.',
-  'heute ein kleiner Gruß, damit du weißt: Du bist nicht vergessen. Ganz im Gegenteil.',
-  'du hast etwas Warmes an dir, das man nicht so oft findet.',
-  'ich hoffe, du gönnst dir heute etwas, das dir guttut.',
-  'wenn Komplimente Blumen wären, bräuchtest du ein Gewächshaus.',
-  'deine Stimme ist eins meiner liebsten Geräusche geworden.',
-  'ich freue mich auf all die Dinge, die wir noch nicht zusammen gemacht haben.',
-  'egal wie dein Tag läuft: Für mich bist du heute schon ein Highlight.',
-  'du machst mich ein bisschen nervös. Im allerbesten Sinne.',
-  'ich wollte dir einfach sagen, dass ich dich wirklich gern hab.',
-  'ein Strauß für die Frau, die meine Gedanken ganz schön oft besucht.',
-  'du bringst Farbe in meine Woche. Ungefähr so viel wie in diesem Strauß.',
-  'falls du heute an dir zweifelst: Ich tue es nicht.',
-  'ich mag die Version von mir, die ich bin, wenn ich mit dir rede.',
-  'heute gibt es Blumen ohne Anlass. Du bist Anlass genug.',
-  'ich hoffe, du schläfst heute gut und träumst was Schönes.',
-  'schon verrückt, wie schnell du mir wichtig geworden bist.',
-  'danke, dass du du bist. Ernsthaft. Bleib genau so.'
+  ['Mein Herz,', 'ich hab gerade an dich gedacht und musste einfach lächeln. Passiert mir in letzter Zeit ziemlich oft.'],
+  ['Guten Morgen, Baby,', 'ich hoffe, du hast gut geschlafen. Ich wünschte, ich könnte dir den Kaffee ans Bett bringen. Bis dahin gibt es Blumen.'],
+  ['Mein Herz,', 'ich mag dich. Mehr als ich gedacht hätte und mehr als ich zugeben wollte. So, jetzt ist es raus.'],
+  ['Baby,', 'egal was heute los ist: Du schaffst das. Und wenn nicht, ruf mich an, dann schaffen wir es zusammen.'],
+  ['Mein Herz,', 'ich vermisse dich schon wieder. Dabei ist es noch gar nicht so lange her.'],
+  ['Hey Baby,', 'nur zur Info: Du bist heute mein Lieblingsgedanke. Gestern übrigens auch.'],
+  ['Mein Herz,', 'weißt du, was ich an dir so mag? Bei dir muss ich mich nicht verstellen. Das ist selten, und ich passe gut darauf auf.'],
+  ['Baby,', 'ich freu mich so auf unser nächstes Treffen. Ich zähl ehrlich gesagt schon ein bisschen die Tage.'],
+  ['Mein Herz,', 'dein Lachen ist mein liebstes Geräusch. Ich mache weiter dumme Witze, nur um es zu hören.'],
+  ['Guten Morgen, mein Herz,', 'ich hab dir heute Blumen mitgebracht. Zumindest digital. Die echten kommen auch noch, versprochen.'],
+  ['Baby,', 'wenn mein Handy vibriert, hoffe ich jedes Mal, dass du es bist. Ein bisschen peinlich, aber wahr.'],
+  ['Mein Herz,', 'du bist so viel stärker, als du manchmal denkst. Ich seh das. Jeden Tag.'],
+  ['Baby,', 'trink genug Wasser, iss was Ordentliches und denk dran, dass ich dich verdammt gern hab.'],
+  ['Mein Herz,', 'ich weiß nicht genau, was das mit uns wird. Aber ich weiß, dass ich es mit niemand anderem herausfinden will.'],
+  ['Hey Baby,', 'ich hab heute was gesehen, das ich dir sofort zeigen wollte. Das ist wohl so ein Zeichen.'],
+  ['Mein Herz,', 'wenn du müde bist, mach heute mal langsam. Du musst nicht immer alles auf einmal schaffen. Für mich bist du sowieso genug.'],
+  ['Baby,', 'ich liebe es, wie du über Dinge redest, die dir wichtig sind. Deine Augen leuchten dann richtig.'],
+  ['Mein Herz,', 'mit dir fühlt sich alles leichter an. Sogar Montage.'],
+  ['Guten Morgen, Baby,', 'ich wünsche dir heute nur nette Menschen, guten Kaffee und ganz viele Gründe zum Lächeln. Einer davon bin hoffentlich ich.'],
+  ['Mein Herz,', 'ich denk manchmal an unser letztes Treffen und grinse dann wie ein Idiot vor mich hin. Danke dafür.'],
+  ['Baby,', 'du bist wie ein Wildblumenstrauß: unerwartet, bunt und viel zu schön, um wegzuschauen.'],
+  ['Mein Herz,', 'ich bin so froh, dass ich dich gefunden habe. Oder du mich. Hauptsache, wir haben uns.'],
+  ['Hey Baby,', 'falls du heute an dir zweifelst: Ich tue es nicht. Kein bisschen.'],
+  ['Mein Herz,', 'du hast so eine Wärme an dir, die man nicht oft findet. Ich will mehr davon. Viel mehr.'],
+  ['Baby,', 'gönn dir heute was Schönes. Und dann erzähl mir davon, ich will alles hören.'],
+  ['Mein Herz,', 'wenn Komplimente Blumen wären, bräuchtest du ein Gewächshaus. Ich fang einfach mal mit diesem Strauß an.'],
+  ['Baby,', 'deine Stimme am Telefon ist mein liebstes Feierabendprogramm.'],
+  ['Mein Herz,', 'ich freu mich auf all die Dinge, die wir noch nicht zusammen gemacht haben. Die Liste in meinem Kopf wird immer länger.'],
+  ['Guten Morgen, mein Herz,', 'egal wie dein Tag läuft: Für mich bist du heute schon das Beste daran.'],
+  ['Baby,', 'du machst mich nervös. Im allerbesten Sinne. Bitte hör nie damit auf.'],
+  ['Mein Herz,', 'ich will dir einfach mal sagen, wie sehr ich dich mag. Ohne Grund. Einfach, weil es stimmt.'],
+  ['Hey Baby,', 'du bringst so viel Farbe in mein Leben. Ungefähr so viel wie in diesem Strauß, eher mehr.'],
+  ['Mein Herz,', 'ich mag die Version von mir, die ich bin, wenn ich bei dir bin. Die ist entspannter und lacht mehr.'],
+  ['Baby,', 'heute gibt es Blumen ohne Anlass. Du bist Anlass genug.'],
+  ['Mein Herz,', 'schlaf heute gut und träum was Schönes. Am liebsten von mir.'],
+  ['Baby,', 'es ist schon verrückt, wie schnell du mir so wichtig geworden bist. Ich beschwer mich aber nicht.'],
+  ['Mein Herz,', 'ich will dich bald wieder in den Arm nehmen. Am besten länger als beim letzten Mal.'],
+  ['Guten Morgen, Baby,', 'du bist der erste Gedanke, wenn ich aufwache. Ich hab mich mittlerweile damit abgefunden.'],
+  ['Mein Herz,', 'du musst für mich nichts leisten und nichts beweisen. Du bist genau richtig, so wie du bist.'],
+  ['Baby,', 'danke, dass es dich gibt. Und danke, dass du gerade in meinem Leben bist. Bleib bitte genau da.']
 ];
 /* ------------------------------------------- */
 
@@ -216,7 +217,9 @@ function render() {
   const idx = Math.max(0, dayIndex(t));
   const seed = t[0] * 10000 + t[1] * 100 + t[2];
   svg.innerHTML = bouquet(seed);
-  document.getElementById('msg').textContent = MESSAGES[idx % MESSAGES.length];
+  const [hi, text] = MESSAGES[idx % MESSAGES.length];
+  document.getElementById('to').textContent = hi;
+  document.getElementById('msg').textContent = text;
   document.getElementById('sig').textContent = SIGNATURE;
   const d = new Date(t[0], t[1] - 1, t[2]);
   document.getElementById('date').textContent = d.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
